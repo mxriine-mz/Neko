@@ -9,6 +9,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     Discord({
       clientId: process.env.DISCORD_CLIENT_ID!,
       clientSecret: process.env.DISCORD_CLIENT_SECRET!,
+      // Discord renvoie iss=https://discord.com depuis le 2026-10-14 (RFC 9207) :
+      // sans cet issuer, Auth.js rejette le retour OAuth.
+      issuer: 'https://discord.com',
       authorization: { params: { scope: 'identify guilds' } },
     }),
   ],
