@@ -14,6 +14,7 @@ Prisma partagé avec le bot. Dev sur `127.0.0.1:3002`.
 npm run dev     # serveur de dev (port 3002)
 npm run build   # build de prod
 npm run lint    # eslint
+npm test        # tests des fonctions pures (lib/*.test.mjs, Node 22.18 ou plus)
 npx tsc --noEmit  # typecheck
 ```
 
@@ -26,6 +27,8 @@ app/
     dashboard/     Zone protégée (layout = garde requireSession + nav).
                    page.tsx = liste des serveurs. [guildId]/ = éditeur de config
                    (page.tsx affiche les ModuleCard, actions.ts = server actions).
+    neko-embed/    Éditeur d'alertes Discord : tout se passe dans le navigateur,
+                   page non liée et non indexée.
   api/             Route handlers (auth NextAuth, futures API du dashboard).
   globals.css      Tokens de thème (@theme) — thème dark unique.
 components/
@@ -34,8 +37,12 @@ components/
   layout/          Structure de page publique (Navbar, Footer).
   sections/        Blocs de la landing (Hero, Features, Steps).
   dashboard/       Composants du dashboard (DashboardNav, ServerCard, ModuleCard, Field).
+  neko-embed/      Éditeur d'alertes et aperçu Discord.
 config/site.ts     Constantes partagées (INVITE_URL, NAV_LINKS, FEATURES, MODULE_ICONS).
+config/neko-embed*  Modèles de départ et emojis de l'éditeur d'alertes.
 lib/
+  neko-embed.ts    Éditeur d'alertes : JSON Discord, limites, stockage (testé).
+  discord-markdown.ts  Markdown de Discord vers un arbre, sans HTML (testé).
   prisma.ts        Client Prisma.
   discord.ts       API REST Discord (guilds via OAuth, salons/rôles via bot token).
   auth-guard.ts    requireSession / requireGuildAdmin (gardes serveur).

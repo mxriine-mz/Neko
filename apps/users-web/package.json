@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -H 127.0.0.1 -p 3002",
     "lint": "eslint",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "test": "node --test \"lib/**/*.test.mjs\""
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.2",
