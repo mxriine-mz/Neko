@@ -19,7 +19,7 @@ const base: Card = {
 };
 
 /**
- * Modèles de départ de /neko-embed. C'est le contenu des alertes, pas du texte
+ * Modèles de départ de /neko-embed. C'est le contenu des messages, pas du texte
  * d'interface : il reste en français dans les deux langues du site.
  */
 export const EMBED_TEMPLATES: Cards = {
@@ -62,5 +62,17 @@ export const EMBED_TEMPLATES: Cards = {
     description: 'Neko a repris son travail, tu n’as rien à faire.',
     color: '#23a55a',
     fields: [{ name: 'Durée de l’arrêt', value: '15 minutes', inline: true }],
+  },  brief: {
+    ...base,
+    content: '☀️ **Brief du matin** ・ mardi 5 janvier',
+    description: '**Journée** : école, puis soirée libre.',
+    color: '#ffffff',
+    timestamp: '2027-01-05T06:15:00.000Z',
+    fields: [
+      { name: 'Agenda', value: '09:00 Cours de réseau\n18:30 Sport', inline: false },
+      { name: 'À traiter', value: '2 mails à répondre\nRapport à rendre vendredi', inline: false },
+      { name: 'En attente de toi', value: 'Valider le devis\nRépondre à une question', inline: false },
+      { name: 'Rappel', value: 'Rien aujourd’hui', inline: false },
+    ],
   },
 };

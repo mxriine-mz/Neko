@@ -190,8 +190,8 @@
     }
   },
   "NekoEmbed": {
-    "title": "Design the alerts",
-    "subtitle": "Adjust each alert message and see the result live. When you are happy with it, copy it and paste it in the chat with Neko. Nothing is sent from this page.",
+    "title": "Design Neko’s messages",
+    "subtitle": "Adjust each message (alerts and morning brief) and see the result live. When you are happy with it, copy it and paste it in the chat with Neko. Nothing is sent from this page.",
     "copy": "Copy for Neko",
     "copied": "Copied: paste it in the chat with Neko.",
     "copiedWithProblems": "Copied, but some points still need fixing in: {alerts}.",
@@ -205,12 +205,13 @@
     "openedPartly": "JSON opened. The editor does not handle, and left out: {keys}.",
     "pasteErrors": {
       "syntax": "This text is not valid JSON. Nothing changed.",
-      "noAlert": "None of the alerts bloque, fige, question or regle in this JSON. Nothing changed.",
+      "noAlert": "None of the messages bloque, fige, question, regle or brief in this JSON. Nothing changed.",
       "type": "Unexpected value at: {path}. Nothing changed."
     },
     "stored": "Your changes are kept in this browser.",
     "notStored": "This browser refuses to keep your changes: copy them before closing the page.",
-    "chooseAlert": "Alert to edit",
+    "briefNote": "These values are examples: Neko replaces them every morning with the day’s own. An empty section disappears from the message.",
+    "chooseAlert": "Message to edit",
     "alerts": {
       "bloque": {
         "label": "Neko blocked",
@@ -227,6 +228,10 @@
       "regle": {
         "label": "Resolved",
         "description": "The problem is gone."
+      },
+      "brief": {
+        "label": "Morning brief",
+        "description": "The summary of your day."
       }
     },
     "toFix": "{count, plural, one {# point to fix} other {# points to fix}}",
@@ -281,7 +286,7 @@
       }
     },
     "reset": "Restore the original template",
-    "confirmReset": "Discard your changes to this alert?",
+    "confirmReset": "Discard your changes to this message?",
     "resetYes": "Yes, restore",
     "cancel": "Cancel",
     "resetDone": "Original template restored.",
