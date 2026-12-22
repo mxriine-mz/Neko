@@ -28,9 +28,10 @@ app/
     dashboard/     Zone protégée (layout = garde requireSession + nav).
                    page.tsx = liste des serveurs. [guildId]/ = éditeur de config
                    (page.tsx affiche les ModuleCard, actions.ts = server actions).
-    neko-embed/    Éditeur d'alertes Discord, dans le navigateur ; page non liée
-                   et non indexée. Seul appel : /api/neko-embed/emojis (emojis
-                   des serveurs administrés, si la personne est connectée).
+    neko-embed/    Éditeur des messages Discord de Neko (alertes, brief), dans le
+                   navigateur ; page non liée et non indexée. Seul appel :
+                   /api/neko-embed/emojis (emojis des serveurs administrés, si
+                   la personne est connectée).
   api/             Route handlers (auth NextAuth, futures API du dashboard).
   globals.css      Tokens de thème (@theme) — thème dark unique.
 components/

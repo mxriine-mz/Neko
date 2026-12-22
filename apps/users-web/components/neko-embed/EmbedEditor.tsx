@@ -45,7 +45,7 @@ function writeStorage(cards: Cards): boolean {
   }
 }
 
-/** Éditeur des quatre alertes. Rendu dans le navigateur seulement (cf. EmbedEditorLoader). */
+/** Éditeur des messages : les alertes et le brief. Rendu dans le navigateur seulement (cf. EmbedEditorLoader). */
 export default function EmbedEditor() {
   const t = useTranslations('NekoEmbed');
   const [cards, setCards] = useState(readStorage);
@@ -183,7 +183,7 @@ export default function EmbedEditor() {
         )}
       </div>
 
-      <div role="group" aria-label={t('chooseAlert')} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div role="group" aria-label={t('chooseAlert')} className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         {ALERT_KEYS.map((key) => {
           const count = problemCount(key);
           return (
@@ -193,7 +193,8 @@ export default function EmbedEditor() {
               aria-pressed={key === selected}
               onClick={() => select(key)}
               className={cn(
-                'rounded-xl border p-3 text-left transition sm:p-4',
+                // Nombre impair : la dernière tuile prend toute la ligne sur deux colonnes.
+                'rounded-xl border p-3 text-left transition last:col-span-2 sm:p-4 lg:last:col-span-1',
                 key === selected
                   ? 'border-sky-500/60 bg-sky-500/10'
                   : 'border-white/10 bg-white/[0.02] hover:bg-white/5',
@@ -218,6 +219,11 @@ export default function EmbedEditor() {
 
       <div className="grid items-start gap-8 lg:grid-cols-2">
         <section aria-label={t('form')} className="min-w-0 space-y-5">
+          {selected === 'brief' && (
+            <p className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-3 text-sm text-zinc-300">
+              {t('briefNote')}
+            </p>
+          )}
           <EmbedForm
             key={`${selected}-${version}`}
             card={card}

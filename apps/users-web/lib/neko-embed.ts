@@ -1,9 +1,10 @@
 /**
- * Règles de l'éditeur d'alertes (/neko-embed) : conversion vers et depuis la
+ * Règles de l'éditeur de messages (/neko-embed) : conversion vers et depuis la
  * forme « embed » de l'API Discord, limites, stockage. Fonctions pures, testées
  * par `npm test`. Rien ici n'appelle le réseau.
  */
-export const ALERT_KEYS = ['bloque', 'fige', 'question', 'regle'] as const;
+/** Messages à dessiner : quatre alertes, puis le brief du matin. */
+export const ALERT_KEYS = ['bloque', 'fige', 'question', 'regle', 'brief'] as const;
 export type AlertKey = (typeof ALERT_KEYS)[number];
 
 export type CardField = { name: string; value: string; inline: boolean };

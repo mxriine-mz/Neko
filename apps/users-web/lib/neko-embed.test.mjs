@@ -27,7 +27,7 @@ const EMPTY = {
   fields: [],
 };
 const card = (over = {}) => ({ ...EMPTY, ...over });
-const cards = (bloque) => ({ bloque, fige: card(), question: card(), regle: card() });
+const cards = (bloque) => ({ bloque, fige: card(), question: card(), regle: card(), brief: card() });
 
 const FULL = card({
   content: 'Ligne du **haut** 🔔',
@@ -47,10 +47,10 @@ const FULL = card({
   ],
 });
 
-test('modèles : quatre alertes, valides pour Discord, sans contenu privé', () => {
-  assert.deepEqual(Object.keys(EMBED_TEMPLATES), ['bloque', 'fige', 'question', 'regle']);
+test('modèles : quatre alertes et le brief, valides pour Discord, sans contenu privé', () => {
+  assert.deepEqual(Object.keys(EMBED_TEMPLATES), ['bloque', 'fige', 'question', 'regle', 'brief']);
   for (const c of Object.values(EMBED_TEMPLATES)) {
-    assert.ok(c.title);
+    assert.ok(c.title || c.description);
     assert.deepEqual(checkCard(c).problems, []);
   }
   assert.doesNotMatch(JSON.stringify(EMBED_TEMPLATES), /\d{15,}|<a?:\w+:|https?:|@/);
@@ -58,7 +58,7 @@ test('modèles : quatre alertes, valides pour Discord, sans contenu privé', () 
 
 test('export : forme embed de Discord, une clé stable par alerte', () => {
   const out = JSON.parse(toDiscordJson(cards(FULL)));
-  assert.deepEqual(Object.keys(out), ['bloque', 'fige', 'question', 'regle']);
+  assert.deepEqual(Object.keys(out), ['bloque', 'fige', 'question', 'regle', 'brief']);
   assert.deepEqual(out.bloque, {
     content: 'Ligne du **haut** 🔔',
     embeds: [
@@ -78,6 +78,44 @@ test('export : forme embed de Discord, une clé stable par alerte', () => {
       },
     ],
   });
+});
+
+test('modèle du brief : la forme attendue par l’envoi du matin', () => {
+  assert.deepEqual(JSON.parse(toDiscordJson(EMBED_TEMPLATES)).brief, {
+    content: '☀️ **Brief du matin** ・ mardi 5 janvier',
+    embeds: [
+      {
+        description: '**Journée** : école, puis soirée libre.',
+        color: 16777215,
+        fields: [
+          { name: 'Agenda', value: '09:00 Cours de réseau\n18:30 Sport', inline: false },
+          { name: 'À traiter', value: '2 mails à répondre\nRapport à rendre vendredi', inline: false },
+          { name: 'En attente de toi', value: 'Valider le devis\nRépondre à une question', inline: false },
+          { name: 'Rappel', value: 'Rien aujourd’hui', inline: false },
+        ],
+        footer: { text: 'Neko' },
+        timestamp: '2027-01-05T06:15:00.000Z',
+      },
+    ],
+  });
+});
+
+test('import : un JSON de quatre alertes laisse le brief de côté, un de cinq le rouvre', () => {
+  const five = JSON.parse(toDiscordJson(EMBED_TEMPLATES));
+  const { brief, ...four } = five;
+  assert.ok(brief);
+  const old = parseDiscordJson(JSON.stringify(four));
+  assert.deepEqual(Object.keys(old.cards), ['bloque', 'fige', 'question', 'regle']);
+  assert.deepEqual(old.ignored, []);
+  assert.deepEqual(parseDiscordJson(JSON.stringify(five)), { ok: true, cards: EMBED_TEMPLATES, ignored: [] });
+});
+
+test('stockage : quatre dessins déjà gardés reviennent, avec le brief d’origine', () => {
+  const mine = (title) => card({ title, fields: [{ name: 'A', value: '<:x:1>', inline: true }] });
+  const four = { bloque: mine('1'), fige: mine('2'), question: mine('3'), regle: mine('4') };
+  const loaded = loadCards(JSON.stringify(four), EMBED_TEMPLATES);
+  assert.deepEqual(loaded, { ...four, brief: EMBED_TEMPLATES.brief });
+  assert.equal(loaded.brief.fields.length, 4);
 });
 
 test('export : lisible (indenté), clés vides et champs entièrement vides omis', () => {
@@ -115,7 +153,7 @@ test('import : refuse un texte qui n’est pas du JSON', () => {
   assert.deepEqual(parseDiscordJson(''), { ok: false, error: 'syntax' });
 });
 
-test('import : refuse un JSON sans aucune des quatre alertes', () => {
+test('import : refuse un JSON sans aucun des messages attendus', () => {
   assert.deepEqual(parseDiscordJson('{"autre":{}}'), { ok: false, error: 'noAlert' });
   assert.deepEqual(parseDiscordJson('[]'), { ok: false, error: 'noAlert' });
   assert.deepEqual(parseDiscordJson('null'), { ok: false, error: 'noAlert' });
