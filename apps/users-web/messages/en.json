@@ -188,5 +188,112 @@
       "logsBans": "Bans",
       "logsBoosts": "Boosts"
     }
+  },
+  "NekoEmbed": {
+    "title": "Design the alerts",
+    "subtitle": "Adjust each alert message and see the result live. When you are happy with it, copy it and paste it in the chat with Neko. Nothing is sent from this page.",
+    "copy": "Copy for Neko",
+    "copied": "Copied: paste it in the chat with Neko.",
+    "copiedWithProblems": "Copied, but some points still need fixing in: {alerts}.",
+    "copyFailed": "The browser refused to copy. Copy the text below by hand.",
+    "manualCopyLabel": "JSON to copy",
+    "paste": "Paste JSON",
+    "pasteLabel": "Paste the JSON to reopen here",
+    "open": "Open",
+    "close": "Close",
+    "opened": "JSON opened.",
+    "openedPartly": "JSON opened. The editor does not handle, and left out: {keys}.",
+    "pasteErrors": {
+      "syntax": "This text is not valid JSON. Nothing changed.",
+      "noAlert": "None of the alerts bloque, fige, question or regle in this JSON. Nothing changed.",
+      "type": "Unexpected value at: {path}. Nothing changed."
+    },
+    "stored": "Your changes are kept in this browser.",
+    "notStored": "This browser refuses to keep your changes: copy them before closing the page.",
+    "chooseAlert": "Alert to edit",
+    "alerts": {
+      "bloque": {
+        "label": "Neko blocked",
+        "description": "Waiting for an approval."
+      },
+      "fige": {
+        "label": "Neko frozen",
+        "description": "Nothing is moving."
+      },
+      "question": {
+        "label": "Unanswered question",
+        "description": "Waiting for your answer."
+      },
+      "regle": {
+        "label": "Resolved",
+        "description": "The problem is gone."
+      }
+    },
+    "toFix": "{count, plural, one {# point to fix} other {# points to fix}}",
+    "form": "Settings",
+    "fields": {
+      "content": "Line above the card",
+      "title": "Title",
+      "description": "Description",
+      "color": "Colour",
+      "fields": "Fields",
+      "image": "Image (URL)",
+      "thumbnail": "Thumbnail (URL)",
+      "author": "Author",
+      "authorIcon": "Author icon (URL)",
+      "footer": "Footer",
+      "footerIcon": "Footer icon (URL)",
+      "timestamp": "Date and time"
+    },
+    "contentHint": "This is what the phone notification shows.",
+    "noColor": "default",
+    "fieldNumber": "Field {n}",
+    "fieldName": "Name",
+    "fieldValue": "Value",
+    "inline": "Side by side",
+    "addField": "Add a field",
+    "moveUp": "Move field {n} up",
+    "moveDown": "Move field {n} down",
+    "removeField": "Remove field {n}",
+    "showTime": "Show the time",
+    "now": "Now",
+    "insertEmoji": "Insert an emoji",
+    "searchEmoji": "Search…",
+    "noEmoji": "No emoji.",
+    "emojis": {
+      "status": "Status",
+      "time": "Time",
+      "objects": "Objects",
+      "faces": "Faces",
+      "symbols": "Symbols"
+    },
+    "reset": "Restore the original template",
+    "confirmReset": "Discard your changes to this alert?",
+    "resetYes": "Yes, restore",
+    "cancel": "Cancel",
+    "resetDone": "Original template restored.",
+    "total": "{count, number} / {max, number} characters",
+    "preview": {
+      "title": "Preview",
+      "empty": "Empty message",
+      "today": "Today at {time}",
+      "spoiler": "Show the hidden text",
+      "mention": {
+        "user": "@member",
+        "role": "@role",
+        "channel": "#channel",
+        "everyone": "@everyone",
+        "here": "@here"
+      }
+    },
+    "problems": {
+      "empty": "The card is empty: add at least a title or some text.",
+      "tooLong": "Too long for Discord: {max, number} characters at most.",
+      "tooManyFields": "Discord accepts {max} fields at most.",
+      "totalTooLong": "The card exceeds {max, number} characters overall: Discord will refuse it.",
+      "fieldIncomplete": "Required: Discord wants a name and a value.",
+      "badUrl": "Invalid address: it must start with https:// or http://.",
+      "iconAlone": "The icon only shows next to a text."
+    }
   }
 }

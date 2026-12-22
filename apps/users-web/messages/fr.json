@@ -188,5 +188,112 @@
       "logsBans": "Bannissements",
       "logsBoosts": "Boosts"
     }
+  },
+  "NekoEmbed": {
+    "title": "Dessiner les alertes",
+    "subtitle": "Règle chaque message d’alerte et regarde le résultat en direct. Quand tout te plaît, copie-le et colle-le dans le chat avec Neko. Rien n’est envoyé depuis cette page.",
+    "copy": "Copier pour Neko",
+    "copied": "Copié : colle-le dans le chat avec Neko.",
+    "copiedWithProblems": "Copié, mais il reste des points à corriger dans : {alerts}.",
+    "copyFailed": "Le navigateur refuse la copie. Copie le texte ci-dessous à la main.",
+    "manualCopyLabel": "JSON à copier",
+    "paste": "Coller un JSON",
+    "pasteLabel": "Colle ici le JSON à rouvrir",
+    "open": "Ouvrir",
+    "close": "Fermer",
+    "opened": "JSON ouvert.",
+    "openedPartly": "JSON ouvert. L’éditeur ne gère pas, et a laissé de côté : {keys}.",
+    "pasteErrors": {
+      "syntax": "Ce texte n’est pas un JSON valide. Rien n’a changé.",
+      "noAlert": "Aucune des alertes bloque, fige, question ou regle dans ce JSON. Rien n’a changé.",
+      "type": "Valeur inattendue à cet endroit : {path}. Rien n’a changé."
+    },
+    "stored": "Tes changements sont gardés dans ce navigateur.",
+    "notStored": "Ce navigateur refuse de garder tes changements : copie-les avant de fermer la page.",
+    "chooseAlert": "Alerte à modifier",
+    "alerts": {
+      "bloque": {
+        "label": "Neko bloqué",
+        "description": "Il attend un accord."
+      },
+      "fige": {
+        "label": "Neko figé",
+        "description": "Plus rien n’avance."
+      },
+      "question": {
+        "label": "Question sans réponse",
+        "description": "Il attend ta réponse."
+      },
+      "regle": {
+        "label": "C’est réglé",
+        "description": "Le problème est passé."
+      }
+    },
+    "toFix": "{count, plural, one {# point à corriger} other {# points à corriger}}",
+    "form": "Réglages",
+    "fields": {
+      "content": "Ligne au-dessus de la carte",
+      "title": "Titre",
+      "description": "Description",
+      "color": "Couleur",
+      "fields": "Champs",
+      "image": "Image (URL)",
+      "thumbnail": "Miniature (URL)",
+      "author": "Auteur",
+      "authorIcon": "Icône de l’auteur (URL)",
+      "footer": "Pied de page",
+      "footerIcon": "Icône du pied (URL)",
+      "timestamp": "Date et heure"
+    },
+    "contentHint": "C’est ce que montre la notification du téléphone.",
+    "noColor": "par défaut",
+    "fieldNumber": "Champ {n}",
+    "fieldName": "Nom",
+    "fieldValue": "Valeur",
+    "inline": "Côte à côte",
+    "addField": "Ajouter un champ",
+    "moveUp": "Monter le champ {n}",
+    "moveDown": "Descendre le champ {n}",
+    "removeField": "Retirer le champ {n}",
+    "showTime": "Afficher l’heure",
+    "now": "Maintenant",
+    "insertEmoji": "Insérer un emoji",
+    "searchEmoji": "Rechercher…",
+    "noEmoji": "Aucun emoji.",
+    "emojis": {
+      "status": "États",
+      "time": "Temps",
+      "objects": "Objets",
+      "faces": "Visages",
+      "symbols": "Symboles"
+    },
+    "reset": "Remettre le modèle d’origine",
+    "confirmReset": "Effacer tes changements sur cette alerte ?",
+    "resetYes": "Oui, remettre",
+    "cancel": "Annuler",
+    "resetDone": "Modèle d’origine remis.",
+    "total": "{count, number} / {max, number} caractères",
+    "preview": {
+      "title": "Aperçu",
+      "empty": "Message vide",
+      "today": "Aujourd’hui à {time}",
+      "spoiler": "Afficher le texte caché",
+      "mention": {
+        "user": "@membre",
+        "role": "@rôle",
+        "channel": "#salon",
+        "everyone": "@everyone",
+        "here": "@here"
+      }
+    },
+    "problems": {
+      "empty": "La carte est vide : ajoute au moins un titre ou un texte.",
+      "tooLong": "Trop long pour Discord : {max, number} caractères au plus.",
+      "tooManyFields": "Discord accepte {max} champs au plus.",
+      "totalTooLong": "La carte dépasse {max, number} caractères en tout : Discord la refusera.",
+      "fieldIncomplete": "À remplir : Discord veut un nom et une valeur.",
+      "badUrl": "Adresse invalide : elle doit commencer par https:// ou http://.",
+      "iconAlone": "L’icône ne s’affiche qu’à côté d’un texte."
+    }
   }
 }
