@@ -9,6 +9,7 @@ import {
   safeImageUrl,
   toDiscordJson,
 } from './neko-embed.ts';
+import { popoverPlacement } from './popover.ts';
 import { EMBED_TEMPLATES } from '../config/neko-embed.ts';
 
 const EMPTY = {
@@ -238,4 +239,18 @@ test('stockage : absent ou abîmé, le modèle d’origine revient', () => {
     loadCards('{"bloque":{"title":3,"fields":"x"},"regle":{"color":"url(x)","fields":[null]}}', EMBED_TEMPLATES),
     EMBED_TEMPLATES,
   );
+});
+
+test('emoji de serveur : le code passe l’aller-retour JSON tel quel', () => {
+  const all = { ...EMBED_TEMPLATES, regle: card({ title: '<:fixe:111> Fini <a:bouge:112>' }) };
+  assert.match(toDiscordJson(all), /<:fixe:111> Fini <a:bouge:112>/);
+  assert.deepEqual(parseDiscordJson(toDiscordJson(all)).cards, all);
+});
+
+test('grille d’emojis : s’ouvre du côté où il y a la place, sans dépasser', () => {
+  // Fenêtre de 844 px, 64 px pris par la barre du haut, 8 px de marge.
+  assert.deepEqual(popoverPlacement({ top: 100, bottom: 130 }, 844), { side: 'bottom', maxHeight: 320 });
+  assert.deepEqual(popoverPlacement({ top: 780, bottom: 810 }, 844), { side: 'top', maxHeight: 320 });
+  assert.deepEqual(popoverPlacement({ top: 200, bottom: 230 }, 400), { side: 'bottom', maxHeight: 162 });
+  assert.deepEqual(popoverPlacement({ top: 260, bottom: 290 }, 400), { side: 'top', maxHeight: 188 });
 });

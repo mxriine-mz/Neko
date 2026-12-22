@@ -10,7 +10,7 @@ export type Inline =
   | { type: InlineStyle; children: Inline[] }
   | { type: 'code'; value: string }
   | { type: 'link'; href: string; children: Inline[] }
-  | { type: 'emoji'; name: string }
+  | { type: 'emoji'; name: string; id: string; animated: boolean }
   | { type: 'mention'; kind: 'user' | 'role' | 'channel' | 'everyone' | 'here' }
   | { type: 'time'; seconds: number; style: string };
 
@@ -59,7 +59,7 @@ function findClose(s: string, delim: string, from: number): number {
 }
 
 const TOKENS = {
-  emoji: /<a?:(\w+):\d+>/y,
+  emoji: /<(a?):(\w+):(\d+)>/y,
   mention: /<(@&|@!?|#)\d+>/y,
   time: /<t:(-?\d{1,12})(?::([tTdDfFR]))?>/y,
   linkTarget: /\]\(<?(https?:\/\/[^\s<>)]+)>?\)/iy,
@@ -71,6 +71,12 @@ function matchAt(re: RegExp, s: string, i: number) {
   return re.exec(s);
 }
 
+/** Image d'un emoji de serveur, ou `null` si l'identifiant n'est pas fait de chiffres. */
+export function emojiImageUrl(id: string, animated: boolean): string | null {
+  if (!/^[0-9]{1,20}$/.test(id)) return null;
+  return `https://cdn.discordapp.com/emojis/${id}.webp?size=48${animated ? '&animated=true' : ''}`;
+}
+
 const MENTIONS = { '@&': 'role', '@': 'user', '@!': 'user', '#': 'channel' } as const;
 
 /** Nœud qui commence en `i` (hors styles), avec la position qui le suit. */
@@ -78,7 +84,9 @@ function tokenAt(s: string, i: number, depth: number): [Inline, number] | null {
   const c = s[i];
   if (c === '<') {
     let m = matchAt(TOKENS.emoji, s, i);
-    if (m) return [{ type: 'emoji', name: m[1] }, i + m[0].length];
+    if (m) {
+      return [{ type: 'emoji', name: m[2], id: m[3], animated: m[1] === 'a' }, i + m[0].length];
+    }
     m = matchAt(TOKENS.mention, s, i);
     if (m) {
       return [{ type: 'mention', kind: MENTIONS[m[1] as keyof typeof MENTIONS] }, i + m[0].length];

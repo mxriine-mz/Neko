@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseBlocks, parseInline } from './discord-markdown.ts';
+import { emojiImageUrl, parseBlocks, parseInline } from './discord-markdown.ts';
 
 const t = (type, ...children) => ({ type, children });
 
@@ -50,11 +50,22 @@ test('liens : http(s) seulement', () => {
   }
 });
 
-test('emojis de serveur, mentions et dates deviennent des nœuds sans adresse', () => {
+test('image d’un emoji de serveur : seulement pour un identifiant en chiffres', () => {
+  assert.equal(emojiImageUrl('123', false), 'https://cdn.discordapp.com/emojis/123.webp?size=48');
+  assert.equal(emojiImageUrl('123', true), 'https://cdn.discordapp.com/emojis/123.webp?size=48&animated=true');
+  for (const bad of ['', '12a', '../1', '1/2', '1?x', '1\n', '٣', '1'.repeat(21)]) {
+    assert.equal(emojiImageUrl(bad, false), null, bad);
+  }
+  for (const s of ['<:x:../1>', '<:x:12a>', '<:x:javascript>', '<:a b:1>']) {
+    assert.doesNotMatch(JSON.stringify(parseInline(s)), /"emoji"/, s);
+  }
+});
+
+test('emojis de serveur, mentions et dates deviennent des nœuds', () => {
   assert.deepEqual(parseInline('<:chat:123> <a:vif:456>'), [
-    { type: 'emoji', name: 'chat' },
+    { type: 'emoji', name: 'chat', id: '123', animated: false },
     ' ',
-    { type: 'emoji', name: 'vif' },
+    { type: 'emoji', name: 'vif', id: '456', animated: true },
   ]);
   assert.deepEqual(parseInline('<@1> <@&2> <#3> @everyone'), [
     { type: 'mention', kind: 'user' },

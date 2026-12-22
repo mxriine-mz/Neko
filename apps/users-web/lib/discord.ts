@@ -36,6 +36,23 @@ export type DiscordRole = {
   managed: boolean;
 };
 
+export type DiscordEmoji = {
+  id: string | null;
+  name: string | null;
+  animated?: boolean;
+  available?: boolean;
+};
+
+/** Réponse en erreur de Discord, avec son code HTTP. */
+export class DiscordError extends Error {
+  constructor(
+    path: string,
+    readonly status: number,
+  ) {
+    super(`Discord ${path} → ${status}`);
+  }
+}
+
 /** L'utilisateur peut-il administrer ce serveur (propriétaire ou perms admin) ? */
 export function canManageGuild(g: Pick<DiscordGuild, 'owner' | 'permissions'>): boolean {
   if (g.owner) return true;
@@ -57,7 +74,7 @@ export async function fetchUserGuilds(accessToken: string): Promise<DiscordGuild
     cache: 'no-store',
   });
   if (!res.ok) {
-    throw new Error(`Discord /users/@me/guilds → ${res.status}`);
+    throw new DiscordError('/users/@me/guilds', res.status);
   }
   return res.json();
 }
@@ -99,6 +116,27 @@ export function fetchGuildChannels(guildId: string): Promise<DiscordChannel[] | 
 /** Rôles d'un serveur (nécessite le bot token et le bot présent). */
 export function fetchGuildRoles(guildId: string): Promise<DiscordRole[] | null> {
   return botFetch<DiscordRole[]>(`/guilds/${guildId}/roles`);
+}
+
+/** Emojis personnalisés d'un serveur (nécessite le bot token et le bot présent). */
+export function fetchGuildEmojis(guildId: string): Promise<DiscordEmoji[] | null> {
+  return botFetch<DiscordEmoji[]>(`/guilds/${guildId}/emojis`);
+}
+
+/** Identifiants des serveurs où le bot est présent, ou `null` si Discord ne répond pas. */
+export async function fetchBotGuildIds(): Promise<Set<string> | null> {
+  const pageSize = 200; // maximum de Discord
+  const ids = new Set<string>();
+  let after = '';
+  for (;;) {
+    const page = await botFetch<{ id: string }[]>(
+      `/users/@me/guilds?limit=${pageSize}${after && `&after=${after}`}`,
+    );
+    if (!page) return null;
+    page.forEach((g) => ids.add(g.id));
+    if (page.length < pageSize) return ids;
+    after = page[page.length - 1].id;
+  }
 }
 
 export type DiscordBotUser = { id: string; username: string; avatar: string | null };
