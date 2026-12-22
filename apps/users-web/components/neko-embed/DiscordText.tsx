@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { parseBlocks, parseInline, type Block, type Inline } from '@/lib/discord-markdown';
+import CustomEmoji from '@/components/neko-embed/CustomEmoji';
 import { cn } from '@/lib/cn';
 
 const mentionClass = 'rounded-[3px] bg-[#5865f2]/30 px-0.5 font-medium text-[#c9cdfb]';
@@ -62,8 +63,15 @@ function InlineNode({ node }: { node: Exclude<Inline, string> }) {
         </a>
       );
     case 'emoji':
-      // L'image d'un emoji de serveur vient de Discord : la page ne l'appelle pas.
-      return <span className="rounded bg-white/10 px-1 text-[0.85em]">:{node.name}:</span>;
+      return (
+        <CustomEmoji
+          key={node.id}
+          id={node.id}
+          name={node.name}
+          animated={node.animated}
+          className="inline-block h-[1.375em] w-[1.375em] object-contain align-[-0.3em]"
+        />
+      );
     case 'mention':
       return <span className={mentionClass}>{t(`mention.${node.kind}`)}</span>;
     case 'time':

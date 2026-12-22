@@ -267,6 +267,19 @@
       "faces": "Faces",
       "symbols": "Symbols"
     },
+    "serverEmojis": {
+      "loading": "Loading your servers’ emojis…",
+      "none": "No custom emoji on your servers.",
+      "incomplete": "One of your servers did not answer: its emojis are missing.",
+      "login": "Sign in with Discord",
+      "errors": {
+        "session": "Sign in to also see your servers’ emojis. Your changes stay in this browser.",
+        "noServer": "You do not manage any Discord server with this account.",
+        "noBot": "Neko is not on any of the servers you manage.",
+        "unavailable": "Server emojis are not available on this site.",
+        "discord": "Discord is not answering. Reopen this grid in a moment to try again."
+      }
+    },
     "reset": "Restore the original template",
     "confirmReset": "Discard your changes to this alert?",
     "resetYes": "Yes, restore",

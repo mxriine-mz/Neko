@@ -15,6 +15,7 @@ npm run dev     # serveur de dev (port 3002)
 npm run build   # build de prod
 npm run lint    # eslint
 npm test        # tests des fonctions pures (lib/*.test.mjs, Node 22.18 ou plus)
+npm run test:route  # après un build : route des emojis face à un faux Discord
 npx tsc --noEmit  # typecheck
 ```
 
@@ -27,8 +28,9 @@ app/
     dashboard/     Zone protégée (layout = garde requireSession + nav).
                    page.tsx = liste des serveurs. [guildId]/ = éditeur de config
                    (page.tsx affiche les ModuleCard, actions.ts = server actions).
-    neko-embed/    Éditeur d'alertes Discord : tout se passe dans le navigateur,
-                   page non liée et non indexée.
+    neko-embed/    Éditeur d'alertes Discord, dans le navigateur ; page non liée
+                   et non indexée. Seul appel : /api/neko-embed/emojis (emojis
+                   des serveurs administrés, si la personne est connectée).
   api/             Route handlers (auth NextAuth, futures API du dashboard).
   globals.css      Tokens de thème (@theme) — thème dark unique.
 components/
@@ -42,6 +44,9 @@ config/site.ts     Constantes partagées (INVITE_URL, NAV_LINKS, FEATURES, MODUL
 config/neko-embed*  Modèles de départ et emojis de l'éditeur d'alertes.
 lib/
   neko-embed.ts    Éditeur d'alertes : JSON Discord, limites, stockage (testé).
+  server-emojis.ts  Emojis de serveur : droits vérifiés par Discord, réponse réduite.
+  ttl-cache.ts     Cache à échéance stricte, pour un contrôle d'accès (testé).
+  popover.ts       Place d'un panneau pour qu'il reste à l'écran (testé).
   discord-markdown.ts  Markdown de Discord vers un arbre, sans HTML (testé).
   prisma.ts        Client Prisma.
   discord.ts       API REST Discord (guilds via OAuth, salons/rôles via bot token).

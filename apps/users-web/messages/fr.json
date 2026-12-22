@@ -267,6 +267,19 @@
       "faces": "Visages",
       "symbols": "Symboles"
     },
+    "serverEmojis": {
+      "loading": "Chargement des emojis de tes serveurs…",
+      "none": "Aucun emoji personnalisé sur tes serveurs.",
+      "incomplete": "Un de tes serveurs n’a pas répondu : ses emojis manquent.",
+      "login": "Se connecter avec Discord",
+      "errors": {
+        "session": "Connecte-toi pour voir aussi les emojis de tes serveurs. Tes changements restent dans ce navigateur.",
+        "noServer": "Tu n’administres aucun serveur Discord avec ce compte.",
+        "noBot": "Neko n’est présent sur aucun des serveurs que tu administres.",
+        "unavailable": "Les emojis de serveur ne sont pas disponibles sur ce site.",
+        "discord": "Discord ne répond pas. Rouvre cette grille dans un instant pour réessayer."
+      }
+    },
     "reset": "Remettre le modèle d’origine",
     "confirmReset": "Effacer tes changements sur cette alerte ?",
     "resetYes": "Oui, remettre",
